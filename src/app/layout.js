@@ -5,6 +5,11 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
+  generator: "G Way Agency — https://gwayagency.com",
+  other: {
+    designer: "G Way Agency — https://gwayagency.com",
+    "web-developer": "G Way Agency (https://gwayagency.com)",
+  },
   title: "Sarkar Plumbing Works | Best Plumbing in Malda",
   description: "Modern and reliable plumbing services for societies and buildings in Malda, West Bengal. Quality plumbing works you can trust.",
 };

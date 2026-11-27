@@ -68,7 +68,7 @@ export default function Footer() {
         </Link>
         <div className={styles.copyright}>
           <p>&copy; {new Date().getFullYear()} Sarkar Plumbing. All Right Reserved | Privacy Policy | Terms Of Condition</p>
-          <p style={{ marginTop: '0.5rem' }}>Developed & Maintained by <a href="https://codohub.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary-blue)', fontWeight: '600' }}>Codohub</a></p>
+          <p style={{ marginTop: '0.5rem' }}>Developed & Maintained by <a href="https://gwayagency.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary-blue)', fontWeight: '600' }}>G Way Agency</a></p>
         </div>
       </div>
     </footer>
