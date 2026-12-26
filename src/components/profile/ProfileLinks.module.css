@@ -1,0 +1,8 @@
+.list { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+.list li { margin: 0; padding: 0; border: 0; display: block; }
+.list a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1.1rem; border-radius: 99px; border: 1px solid rgb(15 23 42 / .16); background: #fff; color: #0f172a; font-size: .9375rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: border-color .18s; }
+.list a::before { content: none; }
+.list a:hover { border-color: #0f172a; }
+.icon { width: 1.15rem; height: 1.15rem; flex: none; }
+.dark a { background: transparent; border-color: rgb(255 255 255 / .28); color: #fff; }
+.dark a:hover { border-color: #fff; color: #fff; }

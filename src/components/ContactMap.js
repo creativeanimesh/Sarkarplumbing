@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail } from 'lucide-react';
+import ProfileLinks from '@/components/profile/ProfileLinks';
 import styles from './ContactMap.module.css';
 
 export default function ContactMap() {
@@ -35,6 +36,9 @@ export default function ContactMap() {
             </div>
             <button type="submit" className="btn-primary" style={{ width: '100%' }}>Send Message</button>
           </form>
+          <div style={{ marginTop: '1.5rem' }}>
+            <ProfileLinks />
+          </div>
         </div>
 
         <div className={styles.mapWrap}>

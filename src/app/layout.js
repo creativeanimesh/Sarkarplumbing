@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import { Siren } from "lucide-react";
+import SiteChrome from "@/components/profile/SiteChrome";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -19,9 +20,9 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={inter.className}>
         <a href="#main-content" className="skipLink">Skip to content</a>
-        <div className="emergency-top-bar">
+        <SiteChrome><div className="emergency-top-bar">
           <Siren size={18} /> Emergency Plumbing? Call Now: <a href="tel:+916295404001">+91 6295 404001</a>
-        </div>
+        </div></SiteChrome>
         <main id="main-content" role="main">
           {children}
         </main>

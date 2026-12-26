@@ -25,8 +25,24 @@ import {
   User,
   MapPin
 } from "lucide-react";
+import { profiles, profileUrls } from "@/data/profiles";
 import styles from "./page.module.css";
 import GalleryLightbox from '@/components/GalleryLightbox';
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "@id": "https://www.sarkarplumbingworks.in/#business",
+  name: "Sarkar Plumbing Works",
+  url: "https://www.sarkarplumbingworks.in",
+  logo: "https://www.sarkarplumbingworks.in/logo.png",
+  image: "https://www.sarkarplumbingworks.in/logo.png",
+  telephone: "+916295404001",
+  address: { "@type": "PostalAddress", addressLocality: "Malda", addressRegion: "West Bengal", addressCountry: "IN" },
+  areaServed: ["Malda", "English Bazar", "Old Malda", "Gazole", "Kaliachak", "Habibpur", "Chanchal", "Ratua"],
+  hasMap: profiles.googleMaps,
+  sameAs: profileUrls,
+};
 
 export default function Home() {
   const services = [
@@ -76,6 +92,7 @@ export default function Home() {
 
   return (
     <div className={styles.main}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
       <Navbar />
       
       {/* Hero Section */}

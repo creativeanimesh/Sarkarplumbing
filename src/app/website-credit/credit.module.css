@@ -1,0 +1,10 @@
+.page { max-width: 44rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; color: #0f172a; }
+.page h1 { margin: 0; font-family: inherit; font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; color: #0f172a; }
+.page h2 { margin: 2.5rem 0 .75rem; font-family: inherit; font-size: 1.375rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: #0f172a; }
+.page p, .page li { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
+.page p + p { margin-top: .9rem; }
+.page .lede { margin-top: 1.1rem; font-size: 1.1875rem; }
+.page ul { margin: 0; padding: 0 0 0 1.25rem; list-style: disc; display: grid; gap: .5rem; }
+.page li::marker { color: #0037a5; }
+.page a { color: #0037a5; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.page a[href^="tel:"] { white-space: nowrap; }
