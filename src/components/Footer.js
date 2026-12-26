@@ -30,10 +30,9 @@ export default function Footer() {
         
         <div className={styles.footerColumn}>
           <h3 className={styles.footerTitle}>CONTACT US</h3>
-          <p className={styles.contactItem}>📞 +91 6295 404001</p>
+          <p className={styles.contactItem}>📞 <a href="tel:+916295404001">+91 62954 04001</a></p>
           <p className={styles.contactItem}>💬 <a href="https://wa.me/916295404001?text=Hello+Sarkar+Plumbing" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>WhatsApp Us</a></p>
           <p className={styles.contactItem}>📍 <a href="https://maps.google.com/?q=Malda,West+Bengal" target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>Malda, West Bengal, India</a></p>
-          <p className={styles.contactItem}>✉️ info@sarkarplumbing.com</p>
           <ProfileLinks />
         </div>
 

@@ -621,7 +621,7 @@
 
 .blogGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   gap: 2.5rem;
   max-width: 1000px;
   margin: 0 auto;
@@ -772,4 +772,15 @@
     flex-direction: column;
     gap: 1rem;
   }
+}
+
+/* Phones: keep the hero inside the screen */
+@media (max-width: 768px) {
+  .heroInner { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-left: 0; padding-right: 0; }
+  .heroText { padding-right: 0; }
+  .heroTitle { font-size: clamp(1.85rem, 9vw, 2.5rem); }
+  .heroSubtitle { max-width: none; }
+  .heroButtons { flex-wrap: wrap; }
+  .trustStrip { flex-wrap: wrap; gap: 1.5rem 2rem; }
 }

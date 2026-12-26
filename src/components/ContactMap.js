@@ -1,6 +1,19 @@
-import { MapPin, Phone, Mail } from 'lucide-react';
+'use client';
+
+import { MapPin, Phone } from 'lucide-react';
 import ProfileLinks from '@/components/profile/ProfileLinks';
 import styles from './ContactMap.module.css';
+
+// The request opens in WhatsApp, ready for the customer to send.
+function sendOnWhatsApp(event) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const text = `Hello Sarkar Plumbing Works, I would like a quote.\nName: ${data.get('name')}\nPhone: ${data.get('phone')}\nService: ${data.get('service')}\n\n${data.get('details')}`;
+  const url = `https://wa.me/916295404001?text=${encodeURIComponent(text)}`;
+  const tab = window.open(url, '_blank');
+  if (tab) tab.opener = null;
+  else window.location.href = url;
+}
 
 export default function ContactMap() {
   return (
@@ -11,30 +24,30 @@ export default function ContactMap() {
             GET IN TOUCH
           </div>
           <h2 className={styles.contactTitle}>Request A Free Quote</h2>
-          <p className={styles.contactSubtitle}>Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
+          <p className={styles.contactSubtitle}>Fill in the form and it opens in WhatsApp, ready to send.</p>
           
-          <form className={styles.contactForm}>
+          <form className={styles.contactForm} onSubmit={sendOnWhatsApp}>
             <div className={styles.inputGroup}>
-              <input type="text" placeholder="Your Name" required />
+              <input type="text" name="name" aria-label="Your name" autoComplete="name" placeholder="Your Name" required />
             </div>
             <div className={styles.inputGroup}>
-              <input type="tel" placeholder="Phone Number" required />
+              <input type="tel" name="phone" aria-label="Phone number" autoComplete="tel" placeholder="Phone Number" required />
             </div>
             <div className={styles.inputGroup}>
-              <select required>
-                <option value="" disabled selected>Select Service</option>
-                <option value="bathroom">Bathroom Plumbing</option>
-                <option value="kitchen">Kitchen Plumbing</option>
-                <option value="drainage">Drainage & Piping</option>
-                <option value="pump">Water Pump Installation</option>
-                <option value="emergency">Emergency Service</option>
-                <option value="other">Other</option>
+              <select name="service" aria-label="Service" defaultValue="" required>
+                <option value="" disabled>Select Service</option>
+                <option value="Bathroom Plumbing">Bathroom Plumbing</option>
+                <option value="Kitchen Plumbing">Kitchen Plumbing</option>
+                <option value="Drainage & Piping">Drainage & Piping</option>
+                <option value="Water Pump Installation">Water Pump Installation</option>
+                <option value="Emergency Service">Emergency Service</option>
+                <option value="Other">Other</option>
               </select>
             </div>
             <div className={styles.inputGroup}>
-              <textarea placeholder="Tell us about your plumbing issue..." rows="4" required></textarea>
+              <textarea name="details" aria-label="Your plumbing issue" placeholder="Tell us about your plumbing issue..." rows="4" required></textarea>
             </div>
-            <button type="submit" className="btn-primary" style={{ width: '100%' }}>Send Message</button>
+            <button type="submit" className="btn-primary" style={{ width: '100%' }}>Send on WhatsApp</button>
           </form>
           <div style={{ marginTop: '1.5rem' }}>
             <ProfileLinks />
@@ -54,7 +67,7 @@ export default function ContactMap() {
               <Phone className={styles.infoIcon} />
               <div>
                 <strong>Phone</strong>
-                <p>+91 6295 404001</p>
+                <p><a href="tel:+916295404001">+91 62954 04001</a></p>
               </div>
             </div>
           </div>
